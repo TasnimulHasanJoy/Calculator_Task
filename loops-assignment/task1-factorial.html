@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 1 — Factorial</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f6fb;margin:0;padding:35px 16px;color:#1f2937}
+main{max-width:620px;margin:auto;background:white;padding:28px;border-radius:14px;box-shadow:0 6px 24px #17255412}
+h1{color:#1e3a8a}label{display:block;margin:18px 0 8px;font-weight:bold}
+input,button{font-size:16px;padding:11px;border-radius:8px}input{width:100%;border:1px solid #cbd5e1}
+button{margin-top:14px;border:0;background:#2563eb;color:white;cursor:pointer}button:hover{background:#1d4ed8}
+#result{margin-top:18px;padding:14px;background:#f1f5f9;border-radius:8px;overflow-wrap:anywhere;line-height:1.6}
+.error{color:#be123c;background:#fff1f2!important}.back{display:inline-block;margin-top:18px;color:#2563eb}
+</style></head>
+<body><main>
+<h1>Task 1: Factorial (N!)</h1>
+<p>Enter a non-negative integer. The program calculates N!.</p>
+<label for="n">Enter N:</label><input id="n" type="number" min="0" step="1" placeholder="e.g. 5">
+<button id="calculate" type="button">Calculate factorial</button>
+<div id="result" aria-live="polite">Answer will appear here.</div>
+<a class="back" href="index.html">← Back to assignment</a>
+</main>
+<script>
+document.getElementById("calculate").addEventListener("click", function () {
+  const raw = document.getElementById("n").value;
+  const output = document.getElementById("result");
+  output.classList.remove("error");
+  if (raw === "" || !Number.isInteger(Number(raw))) {
+    output.textContent = "Please enter a whole number.";
+    output.classList.add("error"); return;
+  }
+  const n = Number(raw);
+  if (n < 0) { output.textContent = "Unspecified"; output.classList.add("error"); return; }
+  if (n > 170) { output.textContent = "The result is too large to display accurately with JavaScript Number."; output.classList.add("error"); return; }
+  let factorial = 1;
+  for (let i = 1; i <= n; i++) factorial *= i;
+  output.textContent = "Answer: " + factorial;
+});
+</script></body></html>
