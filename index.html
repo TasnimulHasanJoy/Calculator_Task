@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Calculator Interfaces</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; font-family: Arial, Helvetica, sans-serif; color: #202735; background: #f3f6fb; }
+    main { max-width: 900px; margin: 0 auto; }
+    h1 { text-align: center; margin: 0 0 8px; color: #172554; }
+    .intro { text-align: center; color: #5b6474; margin: 0 0 28px; }
+    .calculator { background: #fff; padding: 24px; margin: 20px 0; border-radius: 14px; box-shadow: 0 5px 20px rgba(25,45,80,.08); border: 1px solid #e4e9f2; }
+    h2 { margin: 0 0 18px; font-size: 1.25rem; color: #1e3a8a; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    input[type="number"], select { min-width: 105px; padding: 10px 11px; border: 1px solid #b9c3d2; border-radius: 7px; background: #fff; color: #202735; font-size: 1rem; }
+    input:focus, select:focus, button:focus-visible { outline: 3px solid rgba(59,130,246,.22); border-color: #2563eb; }
+    button { border: 0; border-radius: 7px; padding: 10px 16px; font-size: 1rem; font-weight: 600; cursor: pointer; background: #2563eb; color: white; }
+    button:hover { background: #1d4ed8; }
+    .step-button { min-width: 42px; padding: 9px 12px; background: #e7edf7; color: #1e3a8a; }
+    .step-button:hover { background: #d5e1f4; }
+    .result { min-height: 26px; margin: 16px 0 0; padding: 10px 12px; border-radius: 7px; background: #f1f5f9; color: #263449; overflow-wrap: anywhere; }
+    .result.success { background: #ecfdf3; color: #166534; }
+    .result.error { background: #fff1f2; color: #be123c; }
+    .radio-options { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 12px 0 18px; }
+    .radio-options label { cursor: pointer; }
+    .radio-options input { margin-right: 6px; accent-color: #2563eb; }
+    .hint { color: #64748b; font-size: .9rem; margin: 12px 0 0; }
+    @media (max-width:560px) {
+      body { padding: 22px 12px; } .calculator { padding: 18px; }
+      .controls { align-items: stretch; }
+      .controls input, .controls select { flex: 1 1 100%; }
+      .controls button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Calculator Assignment</h1>
+    <p class="intro">Three different calculator interfaces using HTML, CSS and JavaScript.</p>
+
+    <section class="calculator" aria-labelledby="task1-heading">
+      <h2 id="task1-heading">Task 1. Calculator with text boxes and dropdown list</h2>
+      <div class="controls">
+        <input id="task1-number1" type="number" step="any" placeholder="First number" aria-label="Task 1 first number">
+        <select id="task1-operator" aria-label="Task 1 operator">
+          <option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option>
+        </select>
+        <input id="task1-number2" type="number" step="any" placeholder="Second number" aria-label="Task 1 second number">
+        <button id="task1-calculate" type="button">=</button>
+      </div>
+      <p id="task1-result" class="result" role="status" aria-live="polite">Result will appear here.</p>
+    </section>
+
+    <section class="calculator" aria-labelledby="task2-heading">
+      <h2 id="task2-heading">Task 2. Calculator with text boxes and option buttons</h2>
+      <div class="controls">
+        <input id="task2-number1" type="number" step="any" placeholder="First number" aria-label="Task 2 first number">
+        <input id="task2-number2" type="number" step="any" placeholder="Second number" aria-label="Task 2 second number">
+      </div>
+      <div class="radio-options" role="radiogroup" aria-label="Choose an operation">
+        <label><input type="radio" name="task2-operator" id="task2-add" value="+" checked> Addition (+)</label>
+        <label><input type="radio" name="task2-operator" id="task2-subtract" value="-"> Subtraction (−)</label>
+        <label><input type="radio" name="task2-operator" id="task2-multiply" value="*"> Multiplication (×)</label>
+        <label><input type="radio" name="task2-operator" id="task2-divide" value="/"> Division (÷)</label>
+      </div>
+      <button id="task2-calculate" type="button">= Calculate</button>
+      <p id="task2-result" class="result" role="status" aria-live="polite">Result will appear here.</p>
+    </section>
+
+    <section class="calculator" aria-labelledby="task3-heading">
+      <h2 id="task3-heading">Task 3. Calculator with increment/decrement buttons</h2>
+      <div class="controls">
+        <button id="task3-decrease1" class="step-button" type="button" aria-label="Decrease first number">▼</button>
+        <input id="task3-number1" type="number" step="1" value="10" aria-label="Task 3 first number">
+        <button id="task3-increase1" class="step-button" type="button" aria-label="Increase first number">▲</button>
+        <select id="task3-operator" aria-label="Task 3 operator">
+          <option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option>
+        </select>
+        <button id="task3-decrease2" class="step-button" type="button" aria-label="Decrease second number">▼</button>
+        <input id="task3-number2" type="number" step="1" value="10" aria-label="Task 3 second number">
+        <button id="task3-increase2" class="step-button" type="button" aria-label="Increase second number">▲</button>
+        <button id="task3-calculate" type="button">=</button>
+      </div>
+      <p id="task3-result" class="result" role="status" aria-live="polite">Result will appear here.</p>
+      <p class="hint">Use the ▲ and ▼ buttons to increase or decrease each number by 1.</p>
+    </section>
+  </main>
+
+  <script>
+    function calculate(number1, number2, operator) {
+      if (number1 === "" || number2 === "") return { error: "Please enter both numbers." };
+      const first = Number(number1), second = Number(number2);
+      if (!Number.isFinite(first) || !Number.isFinite(second)) return { error: "Please enter valid numbers." };
+      if (operator === "/" && second === 0) return { error: "Cannot divide by zero. Please enter another second number." };
+      let answer;
+      switch (operator) {
+        case "+": answer = first + second; break;
+        case "-": answer = first - second; break;
+        case "*": answer = first * second; break;
+        case "/": answer = first / second; break;
+        default: return { error: "Please select a valid operator." };
+      }
+      return { answer: Number.isInteger(answer) ? answer : Number(answer.toFixed(8)) };
+    }
+
+    function showResult(element, number1, number2, operator) {
+      const result = calculate(number1, number2, operator);
+      element.classList.remove("success", "error");
+      if (result.error) {
+        element.textContent = result.error;
+        element.classList.add("error");
+      } else {
+        element.textContent = "Result: " + result.answer;
+        element.classList.add("success");
+      }
+    }
+
+    document.getElementById("task1-calculate").addEventListener("click", function () {
+      showResult(document.getElementById("task1-result"),
+        document.getElementById("task1-number1").value,
+        document.getElementById("task1-number2").value,
+        document.getElementById("task1-operator").value);
+    });
+
+    document.getElementById("task2-calculate").addEventListener("click", function () {
+      const selectedOperator = document.querySelector('input[name="task2-operator"]:checked');
+      showResult(document.getElementById("task2-result"),
+        document.getElementById("task2-number1").value,
+        document.getElementById("task2-number2").value,
+        selectedOperator ? selectedOperator.value : "");
+    });
+
+    function changeNumber(inputId, amount) {
+      const input = document.getElementById(inputId);
+      const currentValue = input.value === "" ? 0 : Number(input.value);
+      input.value = currentValue + amount;
+    }
+    document.getElementById("task3-decrease1").addEventListener("click", () => changeNumber("task3-number1", -1));
+    document.getElementById("task3-increase1").addEventListener("click", () => changeNumber("task3-number1", 1));
+    document.getElementById("task3-decrease2").addEventListener("click", () => changeNumber("task3-number2", -1));
+    document.getElementById("task3-increase2").addEventListener("click", () => changeNumber("task3-number2", 1));
+    document.getElementById("task3-calculate").addEventListener("click", function () {
+      showResult(document.getElementById("task3-result"),
+        document.getElementById("task3-number1").value,
+        document.getElementById("task3-number2").value,
+        document.getElementById("task3-operator").value);
+    });
+  </script>
+</body>
+</html>
