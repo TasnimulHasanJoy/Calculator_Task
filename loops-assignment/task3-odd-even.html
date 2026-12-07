@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 3 — Odd and Even Sums</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f6fb;margin:0;padding:35px 16px;color:#1f2937}
+main{max-width:620px;margin:auto;background:white;padding:28px;border-radius:14px;box-shadow:0 6px 24px #17255412}
+h1{color:#1e3a8a}label{display:block;margin:18px 0 8px;font-weight:bold}
+input,button{font-size:16px;padding:11px;border-radius:8px}input{width:100%;border:1px solid #cbd5e1}
+button{margin-top:14px;border:0;background:#2563eb;color:white;cursor:pointer}button:hover{background:#1d4ed8}
+#result{margin-top:18px;padding:14px;background:#f1f5f9;border-radius:8px;overflow-wrap:anywhere;line-height:1.8}
+.error{color:#be123c;background:#fff1f2!important}.back{display:inline-block;margin-top:18px;color:#2563eb}
+</style></head>
+<body><main>
+<h1>Task 3: Sum of Odd and Even Numbers</h1>
+<p>Enter a positive integer N. The program separately adds the odd and even numbers from 1 to N.</p>
+<label for="n">Enter N:</label><input id="n" type="number" min="1" step="1" placeholder="e.g. 10">
+<button id="calculate" type="button">Calculate odd and even sums</button>
+<div id="result" aria-live="polite">Answers will appear here.</div>
+<a class="back" href="index.html">← Back to assignment</a>
+</main>
+<script>
+document.getElementById("calculate").addEventListener("click", function () {
+  const raw = document.getElementById("n").value;
+  const output = document.getElementById("result");
+  output.classList.remove("error");
+  if (raw === "" || !Number.isInteger(Number(raw)) || Number(raw) < 1) {
+    output.textContent = "Please enter a whole number that is at least 1.";
+    output.classList.add("error"); return;
+  }
+  const n = Number(raw);
+  let oddSum = 0, evenSum = 0;
+  for (let i = 1; i <= n; i++) {
+    if (i % 2 === 0) evenSum += i;
+    else oddSum += i;
+  }
+  output.textContent = "Sum of Odd = " + oddSum + " | Sum of Even = " + evenSum;
+});
+</script></body></html>
